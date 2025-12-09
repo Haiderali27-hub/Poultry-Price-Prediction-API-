@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # API Server
+  api:
+    build: .
+    container_name: poultry_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./production_models:/app/production_models
+      - ./logs:/app/logs
+    environment:
+      - TZ=Asia/Karachi
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Scheduler (runs scraping + training)
+  scheduler:
+    build: .
+    container_name: poultry_scheduler
+    volumes:
+      - ./data:/app/data
+      - ./production_models:/app/production_models
+      - ./logs:/app/logs
+    environment:
+      - TZ=Asia/Karachi
+    command: python automated_scheduler.py
+    restart: unless-stopped
+    depends_on:
+      - api
+
+  # Optional: Nginx reverse proxy
+  # nginx:
+  #   image: nginx:alpine
+  #   container_name: poultry_nginx
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./nginx.conf:/etc/nginx/nginx.conf:ro
+  #   depends_on:
+  #     - api
+  #   restart: unless-stopped

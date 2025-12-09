@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+scraper.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (keep only essential CSVs)
+catboost_info/
+
+# Models (keep production models, exclude others)
+models/
+models_selected/
+fixed_models/
+v3_enhanced/
+v3_ensemble_delta/
+v3_hybrid_fixed/
+v3_hybrid_retrained/
+
+# Keep production models
+!production_models/
+
+# Temporary
+cd
+*.tmp
